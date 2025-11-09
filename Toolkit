@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>XDEMON Hyper Sci-Fi Portal</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+
+html, body {
+  margin: 0; padding: 0;
+  width: 100%; height: 100%;
+  overflow: hidden;
+  font-family: 'Orbitron', sans-serif;
+  background: #000;
+  color: #00fff7;
+}
+
+/* === BACKGROUND (INTRO) === */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,0.85), rgba(0,0,0,1)),
+    url('https://i.postimg.cc/B6w4rV6T/20250611-123112.png') center center / cover no-repeat;
+  filter: brightness(0.6) blur(4px);
+  animation: bgDrift 25s ease-in-out infinite alternate;
+  z-index: 0;
+}
+@keyframes bgDrift { from {transform: scale(1.05);} to {transform: scale(1.2);} }
+
+/* === ENERGY CORE INTRO === */
+.core, .ring, .text {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+}
+.core {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #00fff7 0%, #0044ff 80%, transparent 100%);
+  box-shadow: 0 0 80px 30px rgba(0,255,247,0.6);
+  transform: translate(-50%, -50%) scale(0);
+  animation: coreExpand 3s ease-out forwards 1s, corePulse 6s ease-in-out infinite 5s;
+}
+@keyframes coreExpand { to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
+@keyframes corePulse { 0%,100%{transform:translate(-50%,-50%) scale(1);}50%{transform:translate(-50%,-50%) scale(1.3);} }
+
+.ring {
+  border: 2px solid rgba(0,255,247,0.4);
+  border-radius: 50%;
+  opacity: 0;
+}
+.ring1 { width: 400px; height: 400px; animation: ringExpand 6s ease-out forwards 2s, rotateCW 15s linear infinite 9s; }
+.ring2 { width: 300px; height: 300px; animation: ringExpand 6s ease-out forwards 3s, rotateCCW 18s linear infinite 9s; }
+.ring3 { width: 220px; height: 220px; animation: ringExpand 6s ease-out forwards 4s, rotateCW 12s linear infinite 9s; }
+@keyframes ringExpand { 0%{opacity:0;transform:translate(-50%,-50%) scale(0.3);}100%{opacity:1;transform:translate(-50%,-50%) scale(1);} }
+@keyframes rotateCW { from{transform:translate(-50%,-50%) rotate(0);}to{transform:translate(-50%,-50%) rotate(360deg);} }
+@keyframes rotateCCW { from{transform:translate(-50%,-50%) rotate(0);}to{transform:translate(-50%,-50%) rotate(-360deg);} }
+
+.text {
+  font-size: 5rem;
+  letter-spacing: 0.3em;
+  color: #00fff7;
+  text-shadow: 0 0 25px #00fff7, 0 0 80px #00b3ff;
+  transform: translate(-50%, -50%) scale(0.5);
+  opacity: 0;
+  animation: textAppear 2.5s ease-out forwards 7s;
+}
+@keyframes textAppear { to {opacity:1;transform:translate(-50%,-50%) scale(1);} }
+
+/* === POPUP === */
+.popup {
+  position: absolute;
+  top: 55%; left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: rgba(0, 20, 30, 0.9);
+  border: 1px solid rgba(0,255,247,0.4);
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(0,255,247,0.3);
+  padding: 30px 40px;
+  text-align: center;
+  color: #00fff7;
+  width: 320px;
+  opacity: 0;
+  z-index: 20;
+  animation: popupShow 1s ease-out forwards 9s;
+}
+@keyframes popupShow {
+  0% { opacity: 0; transform: translate(-50%,-50%) scale(0.5); }
+  100% { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+}
+.popup h2 { font-size: 1.6rem; margin-bottom: 10px; }
+.popup p { font-size: 1rem; color: #aafaf8; margin-bottom: 20px; }
+.btn {
+  display: block;
+  text-decoration: none;
+  color: #000;
+  background: #00fff7;
+  padding: 10px 20px;
+  margin: 10px auto;
+  border-radius: 30px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  box-shadow: 0 0 15px #00fff7;
+  transition: all 0.3s ease;
+}
+.btn:hover { transform: scale(1.05); box-shadow: 0 0 25px #00fff7; }
+
+/* === MAIN PAGE (RED SCI-FI) === */
+.main-page {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 50;
+  animation: fadeIn 2s ease forwards;
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,0.8), rgba(0,0,0,0.9)),
+    url('https://i.postimg.cc/B6w4rV6T/20250611-123112.png') center center / cover no-repeat;
+  background-blend-mode: overlay;
+  filter: brightness(0.9);
+}
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+
+.box-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.box {
+  width: 300px;
+  height: 120px;
+  background: rgba(20, 0, 0, 0.6);
+  border: 2px solid #ff0000;
+  border-radius: 15px;
+  box-shadow:
+    0 0 10px #ff0000,
+    inset 0 0 15px #ff0000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.3rem;
+  color: #ff2b2b;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+.box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+  border: 2px solid rgba(255,0,0,0.4);
+  box-shadow: 0 0 20px rgba(255,0,0,0.6);
+  opacity: 0.7;
+  animation: flicker 3s infinite alternate;
+}
+@keyframes flicker { 0%{opacity:0.5;}50%{opacity:0.9;}100%{opacity:0.6;} }
+.box:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 25px #ff0000, inset 0 0 25px #ff0000;
+  background: rgba(40, 0, 0, 0.8);
+  color: #fff;
+}
+
+.footer {
+  font-size: 2rem;
+  color: #ff0000;
+  text-shadow: 0 0 20px #ff0000;
+  letter-spacing: 4px;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  from { text-shadow: 0 0 10px #ff0000; }
+  to { text-shadow: 0 0 30px #ff4d4d, 0 0 60px #ff0000; }
+}
+</style>
+</head>
+<body>
+
+<!-- 🔊 SCI-FI SOUND EFFECT -->
+<audio id="sciFiSound" autoplay>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3e7b40379d.mp3?filename=sci-fi-engine-84721.mp3" type="audio/mpeg">
+</audio>
+
+<!-- INTRO -->
+<div class="core"></div>
+<div class="ring ring1"></div>
+<div class="ring ring2"></div>
+<div class="ring ring3"></div>
+<div class="text">XDEMON</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <h2>👋 Welcome to XDEMON ⚡</h2>
+  <p>🚀 Let’s connect and explore the digital realm together!</p>
+  <a class="btn" href="https://wa.me/923086209106" target="_blank">💬 Contact Owner</a>
+  <a class="btn" href="https://whatsapp.com/channel/0029VbBdbx5CsU9XOL9X450O" target="_blank">📢 Join Our Channel</a>
+</div>
+
+<!-- MAIN PAGE -->
+<div class="main-page" id="mainPage">
+  <div class="box-container">
+    <div class="box" onclick="window.open('https://www.mediafire.com/file/mi5ze0qihdq948r/TIKTOK_ID_BAN_FULL_METHOD.7z/file')">TIK TOK ID BAN</div>
+    <div class="box" onclick="window.open('https://drive.google.com/file/d/1B7OmW_9SxiUYvt7f6m-9S00Bph5Fhqi-/view?usp=drivesdk')">CAPCUT PRO</div>
+    <div class="box" onclick="window.open('https://www.mediafire.com/file/czbhm8c8dreoyyz/')">TIK TOK LIVE</div>
+  </div>
+  <div class="footer">XDEMON</div>
+</div>
+
+<script>
+setTimeout(() => {
+  document.querySelector(".core").style.display = "none";
+  document.querySelectorAll(".ring").forEach(r => r.style.display = "none");
+  document.querySelector(".text").style.display = "none";
+  document.getElementById("popup").style.display = "none";
+  document.getElementById("mainPage").style.display = "flex";
+}, 15000);
+</script>
+</body>
+</html>
